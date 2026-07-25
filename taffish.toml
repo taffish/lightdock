@@ -1,0 +1,51 @@
+[package]
+name = "lightdock"
+kind = "tool"
+version = "0.9.4"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/lightdock"
+
+[command]
+name = "taf-lightdock"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/lightdock:0.9.4-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["structural-biology", "molecular-docking", "protein-interactions", "computational-chemistry"]
+keywords = ["LightDock", "macromolecular docking", "protein-protein docking", "protein-peptide docking", "protein-DNA docking", "protein-RNA docking", "GSO", "glowworm swarm optimization", "ANM", "restraints", "MPI"]
+description = "LightDock 0.9.4 macromolecular docking framework with setup, simulation, scoring, clustering, ranking, conformation generation, multiprocessing, and MPI interfaces."
+
+[upstream]
+name = "LightDock"
+type = "github"
+repo = "lightdock/lightdock"
+homepage = "https://lightdock.org/"
+manual = "https://lightdock.org/tutorials"
+release_url = "https://github.com/lightdock/lightdock/releases/tag/0.9.4"
+downloads = "https://files.pythonhosted.org/packages/40/b9/284d03334b6852291f32b13733352094d426c0260cc9d61917e98ea77a2c/lightdock-0.9.4.tar.gz"
+version = "0.9.4"
+commit = "eaf05c7c39a3d8fbf715cb74a2dfe2857778107f"
+license = "GPL-3.0-only"
+description = "Information-driven macromolecular docking framework based on glowworm swarm optimization."
+citation = "Jimenez-Garcia B, Roel-Touris J, Romero-Durana M, Vidal M, Jimenez-Gonzalez D, Fernandez-Recio J. LightDock: a new multi-scale approach to protein-protein docking. Bioinformatics. 2018;34(1):49-55."
+doi = "10.1093/bioinformatics/btx555"
+pmid = "28968719"
+watch = "tags"
+
+[smoke]
+backend = "docker"
+timeout = 600
+exist = ["lightdock3.py", "lightdock3_setup.py", "lgd_generate_conformations.py", "lgd_cluster_bsas.py", "lgd_rank.py", "lgd_top.py", "python3", "mpirun"]
+test = ["/opt/lightdock/share/testdata/lightdock-smoke.sh identity", "/opt/lightdock/share/testdata/lightdock-smoke.sh interfaces", "/opt/lightdock/share/testdata/lightdock-smoke.sh setup", "/opt/lightdock/share/testdata/lightdock-smoke.sh docking", "/opt/lightdock/share/testdata/lightdock-smoke.sh postprocess", "/opt/lightdock/share/testdata/lightdock-smoke.sh mpi"]
