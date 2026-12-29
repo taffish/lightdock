@@ -1,51 +1,37 @@
-# lightdock
+# LightDock
 
-`lightdock` packages [LightDock](https://github.com/lightdock/lightdock) for
-TAFFISH.
+LightDock generates, scores and ranks models of docked macromolecular complexes.
 
-Package identity:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `lightdock`
-- command: `taf-lightdock`
-- kind: `tool`
-- version: `0.9.4-r1`
-- license: Apache-2.0 for this TAFFISH app repository
-- upstream: LightDock `0.9.4`, GPL-3.0-only
+**TAFFISH Tool** · `lightdock` · `0.9.4-r1` · [Upstream](https://lightdock.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/lightdock/0.9.4-r1/)
 
-## What This App Packages
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-LightDock is an information-driven macromolecular docking framework based on
-glowworm swarm optimization. This app installs the complete official `0.9.4`
-Python distribution rather than a reduced single-command subset:
+## Installation
 
-- setup and simulation with `lightdock3_setup.py` and `lightdock3.py`
-- protein-protein, protein-peptide, and protein-nucleic-acid docking
-- residue restraints, ANM flexibility, membrane filters, and dense sampling
-- all bundled scoring implementations and parameter data
-- multiprocessing and local MPI execution
-- conformation generation, clustering, ranking, trajectory, contact, membrane,
-  and utility commands
-- the importable `lightdock` Python API
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-The image uses exact compatible versions of NumPy, SciPy, Cython, ProDy,
-FreeSASA, Biopython, pyparsing, mpi4py, and Open MPI. No external database,
-model download, remote service, or GPU runtime is required.
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-## Version Choice
+```sh
+taf update
+taf install lightdock 0.9.4-r1
+```
 
-This package follows the latest stable upstream release and Git tag, `0.9.4`.
-The upstream `1.0.0rc` line is a pre-release series and is not presented here as
-a stable replacement.
+## Quick Start
 
-LightDock exposes two different internal version concepts:
+Check the available scoring functions before choosing one for a project. No structure files or prior setup are required for this list.
 
-- distribution and executable version: `0.9.4`
-- `lightdock.__version__`: protocol-level value `3.0`
+```sh
+taf-lightdock-v0.9.4-r1 lightdock3.py --listscoring
+```
 
-The app binds and tests the distribution version through
-`lightdock.version.CURRENT_VERSION` and package metadata.
+Read the names of the packaged scoring functions in the terminal.
 
-## Main Workflow
+## Usage
+
+### Main Workflow
 
 Run setup in a dedicated working directory:
 
@@ -80,7 +66,7 @@ taf-lightdock lgd_top.py \
 Use the [official tutorials](https://lightdock.org/tutorials) for scientific
 protocol choices, restraints, flexibility, membrane docking, and interpretation.
 
-## Default Command and Command Mode
+### Default Command and Command Mode
 
 The thin app entry point is the official simulation controller:
 
@@ -102,7 +88,7 @@ executable in the same container. `taf-lightdock --version` reports the TAFFISH
 package version; use `taf-lightdock lightdock3.py --version` for the upstream
 simulation version.
 
-## Setup Features
+### Setup Features
 
 Important setup controls include:
 
@@ -118,7 +104,7 @@ Setup writes fixed names such as `setup.json`, `init/`, `swarm_N/`,
 directory. Use a fresh directory for each run. Existing files can be replaced or
 mixed with a later run.
 
-## Simulation and Scoring
+### Simulation and Scoring
 
 The packaged scoring names are:
 
@@ -140,7 +126,7 @@ Scoring functions differ in their supported molecule types and ANM behavior.
 Choosing a packaged name does not imply that it is scientifically suitable for
 every complex; follow the corresponding upstream protocol.
 
-## MPI
+### MPI
 
 Run local MPI workers inside the container:
 
@@ -158,7 +144,101 @@ and must be integrated with the local scheduler/container policy.
 For an ordinary single-node run, prefer `-c N`; it is simpler and does not need
 an MPI launcher.
 
-## Packaged Commands
+### Python API
+
+Run a local Python script in the same validated environment:
+
+```sh
+taf-lightdock python3 analysis.py
+```
+
+The complete public package and bundled scoring data are retained. This app does
+not provide an additional TAFFISH-specific Python API or silently alter upstream
+algorithms.
+
+### TAFFISH help
+
+```sh
+taf-lightdock-v0.9.4-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/lightdock/0.9.4-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Primary inputs are local PDB receptor and ligand files. Upstream setup can also
+read PDB lists, restraint files, multiple-scoring configurations, and
+membrane-related inputs where the selected protocol requires them.
+
+The main simulation result is `swarm_<ID>/gso_<STEPS>.out`. Post-processing can
+produce generated PDB models, `cluster.repr`, global and per-swarm rankings, CSV
+tables, contact maps, trajectories, and top-ranked structures.
+
+LightDock does not fetch structures by accession. Download and inspect all
+biological inputs before starting a run.
+
+## Technical Details
+
+Release: [v0.9.4-r1](https://github.com/taffish/lightdock/tree/v0.9.4-r1) · [Package manifest](https://github.com/taffish/lightdock/blob/1abc6d1818c8bb02e62e011cf3b97c5d5de9a7f4/taffish.toml) · Image: `ghcr.io/taffish/lightdock:0.9.4-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`lightdock` packages [LightDock](https://github.com/lightdock/lightdock) for
+TAFFISH.
+
+Package identity:
+
+- name: `lightdock`
+- command: `taf-lightdock`
+- kind: `tool`
+- version: `0.9.4-r1`
+- license: Apache-2.0 for this TAFFISH app repository
+- upstream: LightDock `0.9.4`, GPL-3.0-only
+
+</details>
+
+<details>
+<summary>What This App Packages</summary>
+
+LightDock is an information-driven macromolecular docking framework based on
+glowworm swarm optimization. This app installs the complete official `0.9.4`
+Python distribution rather than a reduced single-command subset:
+
+- setup and simulation with `lightdock3_setup.py` and `lightdock3.py`
+- protein-protein, protein-peptide, and protein-nucleic-acid docking
+- residue restraints, ANM flexibility, membrane filters, and dense sampling
+- all bundled scoring implementations and parameter data
+- multiprocessing and local MPI execution
+- conformation generation, clustering, ranking, trajectory, contact, membrane,
+  and utility commands
+- the importable `lightdock` Python API
+
+The image uses exact compatible versions of NumPy, SciPy, Cython, ProDy,
+FreeSASA, Biopython, pyparsing, mpi4py, and Open MPI. No external database,
+model download, remote service, or GPU runtime is required.
+
+</details>
+
+<details>
+<summary>Version Choice</summary>
+
+This package follows the latest stable upstream release and Git tag, `0.9.4`.
+The upstream `1.0.0rc` line is a pre-release series and is not presented here as
+a stable replacement.
+
+LightDock exposes two different internal version concepts:
+
+- distribution and executable version: `0.9.4`
+- `lightdock.__version__`: protocol-level value `3.0`
+
+The app binds and tests the distribution version through
+`lightdock.version.CURRENT_VERSION` and package metadata.
+
+</details>
+
+<details>
+<summary>Packaged Commands</summary>
 
 Core:
 
@@ -191,32 +271,10 @@ Additional official utilities:
 `ant_thony.py` executes commands listed in a user-provided task file. Treat such
 files as executable input and review them before use.
 
-## Python API
+</details>
 
-Run a local Python script in the same validated environment:
-
-```sh
-taf-lightdock python3 analysis.py
-```
-
-The complete public package and bundled scoring data are retained. This app does
-not provide an additional TAFFISH-specific Python API or silently alter upstream
-algorithms.
-
-## Inputs and Outputs
-
-Primary inputs are local PDB receptor and ligand files. Upstream setup can also
-read PDB lists, restraint files, multiple-scoring configurations, and
-membrane-related inputs where the selected protocol requires them.
-
-The main simulation result is `swarm_<ID>/gso_<STEPS>.out`. Post-processing can
-produce generated PDB models, `cluster.repr`, global and per-swarm rankings, CSV
-tables, contact maps, trajectories, and top-ranked structures.
-
-LightDock does not fetch structures by accession. Download and inspect all
-biological inputs before starting a run.
-
-## Resources and Platform
+<details>
+<summary>Resources and Platform</summary>
 
 Native `linux/amd64` and `linux/arm64` images are built from the same source and
 dependency versions. CPU time and disk use grow with swarms, glowworms, scoring
@@ -226,7 +284,10 @@ the smoke suite intentionally uses one swarm, four glowworms, and one step.
 No external database is needed. The scoring tables distributed by upstream are
 runtime package data and remain inside the image.
 
-## Reproducibility and Boundaries
+</details>
+
+<details>
+<summary>Reproducibility and Boundaries</summary>
 
 The exact official source archive, upstream GPL license, dependency licenses,
 package manifests, source checksum, release commit, and tiny offline test fixture
@@ -240,7 +301,10 @@ Docking scores are model-dependent and are not experimental binding affinities.
 Optional third-party preparation tools, custom scoring modules, schedulers, and
 multi-node infrastructure are not hidden dependencies of this app.
 
-## Testing
+</details>
+
+<details>
+<summary>Testing</summary>
 
 Independent offline smoke modes verify:
 
@@ -257,7 +321,13 @@ These tests validate packaging and representative runtime behavior. They do not
 replace scientific benchmarking, convergence analysis, or production-scale
 validation.
 
+</details>
+
 ## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-only.
 
 The TAFFISH app repository is Apache-2.0 licensed. LightDock and its retained
 source remain GPL-3.0-only; dependency licenses are preserved in the image.
@@ -272,3 +342,7 @@ Please cite:
 Upstream project: https://github.com/lightdock/lightdock
 
 Official tutorials: https://lightdock.org/tutorials
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
