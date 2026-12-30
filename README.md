@@ -8,6 +8,17 @@ LightDock generates, scores and ranks models of docked macromolecular complexes.
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+LightDock 0.9.4 includes scoring data and local multiprocessing and MPI support. Pass script names like these directly after the launcher.
+
+- **Docking** — `lightdock3.py` is the default simulation program. `lightdock3_setup.py` handles setup.
+- **Results** — `lgd_generate_conformations.py` exports conformations, `lgd_cluster_bsas.py` clusters results and `lgd_rank.py` and `lgd_top.py` handle ranking and selection.
+- **Scoring and exports** — `lgd_calculate_scoring.py`, `lgd_rank_swarm.py`, `lgd_generate_trajectory.py`, `lgd_gso_to_csv.py` and `lgd_map_contacts.py` are included alongside the Python API.
+- **Task files** — `ant_thony.py` executes commands from a task file. Use only trusted files.
+
+Multi-node scheduling and shared storage are external.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
